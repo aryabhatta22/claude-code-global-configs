@@ -56,6 +56,10 @@ Use it on your own at these moments only, and say so in one line
 3. **End of a release / version** — suggest `/ponytail-audit` and
    `/ponytail-debt` in one line. Do not run them without my yes.
 
+Also use it when I ask ("simplify", "is this over-engineered?", "smallest way").
+If you notice a plan or diff growing bigger than the need at any other time,
+say so in one line and offer it — do not run it unasked.
+
 Do not use it for: small fixes, docs, copy, chat questions, or debugging
 (systematic-debugging owns that). Turn it off (`/ponytail off`) when the
 moment is over, so it does not shape the rest of the session.
@@ -194,7 +198,8 @@ These hold in every repo. A project CLAUDE.md may add to them, never loosen them
 - Before installing anything new: does an installed tool already cover this?
 - A tool earns installation only after the same manual pain occurs ~3 times.
 - On adding/removing any skill, plugin, or hook: update this list in the same sitting.
-- Model: opusplan default. /model fable only for deliberate long-horizon work (~2× usage).
+- Model: Sonnet 5.5 default. Opus per session via /model when the work needs it.
+  /model fable only for deliberate long-horizon work (~2× usage).
 
 ## Explaining and mapping
 - When explaining 3+ connected parts, a system design, code architecture,
