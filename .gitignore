@@ -38,3 +38,7 @@ history.jsonl
 jobs/*
 .last-update-result.json
 chrome/*
+
+# Runtime junk
+skills/.trash/
+remote-settings.json

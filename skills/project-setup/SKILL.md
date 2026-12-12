@@ -109,32 +109,11 @@ enforced replacement for a context-exclusion file (Claude Code has no native
 Do NOT set a `model` key here — model preference lives in
 `~/.claude/settings.json` so it isn't forced on anyone else who clones the repo.
 
-Create `CLAUDE.md` at project root, filled in with the actual confirmed values
-(no bracket placeholders left behind):
-
-```
-# [Project Name]
-[One-line description]
-
-## Stack
-- Backend: [language / framework]
-- Frontend: [framework / None]
-- Database: [choice / None]
-- Package manager: [uv / npm / etc]
-
-## Commands
-- Start backend: [command]
-- Start frontend: [command]
-- Run tests: [command]
-- Lint: [command]
-
-## Structure
-Write every line in this file in plain English. A developer who has
-never seen this repo should understand what each folder does from
-one reading.
-- [key folder]: [what lives here]
-- [key folder]: [what lives here]
-```
+Create `CLAUDE.md` at project root from `claude-md-template.md` (next to this
+file). Fill in the confirmed values (stack, commands, structure). Write "TBD"
+for anything not known yet (risk areas, tracker, design system) — never guess.
+Write every line in plain English: a developer new to the repo should
+understand each folder from one reading.
 
 ---
 
