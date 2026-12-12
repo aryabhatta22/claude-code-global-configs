@@ -42,3 +42,5 @@ chrome/*
 # Runtime junk
 skills/.trash/
 remote-settings.json
+policy-limits.json*
+remote-settings.json*
