@@ -153,4 +153,6 @@ Then:
    start, report the error and stop — do not commit a broken scaffold.
 2. Initial commit: `git add -A && git commit -m "Initial scaffold"`
 3. Print summary: what was created, how to run, what was skipped (if anything),
-   and what is next
+   and what is next. "Next" always starts with: "Before any feature work, share
+   the project references (brief, spec, designs, docs) so the Kickoff section
+   in CLAUDE.md can be filled."

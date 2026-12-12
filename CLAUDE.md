@@ -51,10 +51,11 @@ Use it on your own at these moments only, and say so in one line
    or a plan before writing it down. Run `/ponytail ultra`: question every new
    service, layer, queue, table, dependency or config option. Cut what the need
    does not justify, and list what was cut in one line.
-2. **Reviewing before a commit** — only when the change is non-trivial
-   (new logic, many files, or a risky area). Run `/ponytail-review`.
-3. **End of a release / version** — suggest `/ponytail-audit` and
-   `/ponytail-debt` in one line. Do not run them without my yes.
+2. **Code review before a push or PR** — only when the change is non-trivial
+   (new logic, many files, or a risky area). Run `/ponytail-review` on it.
+3. **Releasing a version** — run `/ponytail-audit` (whole repo: bugs, bloat,
+   risky untested code) and `/ponytail-debt` (shortcuts left to clean up) as
+   part of the release checks. Ask me once before starting them.
 
 Also use it when I ask ("simplify", "is this over-engineered?", "smallest way").
 If you notice a plan or diff growing bigger than the need at any other time,

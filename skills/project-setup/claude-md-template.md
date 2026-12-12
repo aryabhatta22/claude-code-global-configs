@@ -12,6 +12,19 @@ when it is stricter than the global one.
 # <Project name>
 <One line: what the app does and for whom.>
 
+## ⚠ Kickoff — do this before any feature code (delete this section when done)
+The setup only filled in the stack. Before the first feature task:
+1. Ask the owner for project references: brief, spec, requirements, designs,
+   existing docs or repos, ticket/tracker links. Read every one given.
+2. From them, fill the TBD sections below: What this project is, Where work
+   is defined, Risk areas (incl. currencies), Coding rules, UI rules,
+   Testing, Never build.
+3. Anything the references do not answer: ask the owner, one line each.
+   Never guess. Leave TBD if the owner does not know yet.
+4. Show the filled sections to the owner; on their yes, delete this
+   Kickoff section and commit.
+While this section exists, refuse feature work and point here instead.
+
 ## What this project is
 <2-4 lines. What it does, what it must never do.>
 
