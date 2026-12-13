@@ -47,3 +47,4 @@ remote-settings.json*
 .ponytail-*
 ponytail-modes/
 ponytail-statusline.ps1
+trusted-test-repos.txt

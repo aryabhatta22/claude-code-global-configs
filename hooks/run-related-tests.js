@@ -6,9 +6,16 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const projectDir = require('./_override')('run-related-tests.js');
-// Opt-in: running a repo's test tools runs that repo's code, so only in trusted projects
-// that contain .claude/run-related-tests.on (also blocks a planted python/uv in the repo).
-if (!fs.existsSync(path.join(projectDir, '.claude', 'run-related-tests.on'))) process.exit(0);
+// Opt-in: running a repo's test tools runs that repo's code. Only projects listed (one
+// absolute path per line) in ~/.claude/trusted-test-repos.txt — outside any repo, so a
+// cloned repo cannot trust itself. Once trusted, its own python/uv/conftest are trusted too.
+const norm = (p) => { try { return fs.realpathSync(p).replace(/\\/g, '/').toLowerCase(); } catch { return null; } };
+let trusted = [];
+try {
+  trusted = fs.readFileSync(path.join(require('os').homedir(), '.claude', 'trusted-test-repos.txt'), 'utf8')
+    .split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map(norm);
+} catch { process.exit(0); }
+if (!trusted.includes(norm(projectDir))) process.exit(0);
 
 let input = '';
 process.stdin.setEncoding('utf8');

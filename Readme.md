@@ -79,7 +79,8 @@ with `/model` for a session when the work needs it.
 - **PreCompact** — reminds to save progress (tracker or ticket) before the chat is compacted.
 - **PostToolUse** (`Edit`/`Write`) — `ruff format` on edited `.py` files, and
   `run-related-tests.js`: runs only the edited file's tests (Jest, Vitest or pytest).
-  Opt-in per project: create an empty `.claude/run-related-tests.on` in a repo you trust.
+  Opt-in per project: add the repo's full path as a line in `~/.claude/trusted-test-repos.txt`
+  (machine-local, not in git).
 - **SessionStart** — `wip-reminder.js`: warns about a leftover `docs/wip/<TICKET>.md`.
 - **UserPromptSubmit** — `brief-reply-reminder.js`: keep replies short; says when the last one ran long.
 
