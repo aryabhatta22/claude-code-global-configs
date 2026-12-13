@@ -44,3 +44,6 @@ skills/.trash/
 remote-settings.json
 policy-limits.json*
 remote-settings.json*
+.ponytail-*
+ponytail-modes/
+ponytail-statusline.ps1
