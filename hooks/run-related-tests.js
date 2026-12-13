@@ -6,6 +6,9 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const projectDir = require('./_override')('run-related-tests.js');
+// Opt-in: running a repo's test tools runs that repo's code, so only in trusted projects
+// that contain .claude/run-related-tests.on (also blocks a planted python/uv in the repo).
+if (!fs.existsSync(path.join(projectDir, '.claude', 'run-related-tests.on'))) process.exit(0);
 
 let input = '';
 process.stdin.setEncoding('utf8');

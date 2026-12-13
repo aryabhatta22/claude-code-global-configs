@@ -65,7 +65,8 @@ While this section exists, refuse feature work and point here instead.
 - Browser check: <how to run the app for a claude-in-chrome walkthrough>
 
 ## Testing
-- Unit: <tool, where tests live>
+- Unit: <tool, where tests live>. Auto-run related tests after edits: create an
+  empty `.claude/run-related-tests.on` (opt-in; only in a repo you trust).
 - End-to-end / browser: <tool or "manual via claude-in-chrome">
 - Fixtures: <path; which ones are real data and must never be committed>
 

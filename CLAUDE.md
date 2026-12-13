@@ -87,7 +87,8 @@ planning-with-files (update-tracker covers it) · claude-mem (using native memor
 
 ## Enforcement (not invoked — always on)
 - Hooks (`hooks/`): PreCompact (save-progress reminder) · PostToolUse (ruff format on .py
-  edits; run-related-tests — Jest/Vitest/pytest for the edited file) · SessionStart
+  edits; run-related-tests — Jest/Vitest/pytest for the edited file; only in repos
+  with `.claude/run-related-tests.on`) · SessionStart
   (wip-reminder — leftover docs/wip/<TICKET>.md) · UserPromptSubmit (brief-reply-reminder).
   A project's own `.claude/hooks/<same name>` overrides the global one.
 - Deny rules: .env and secrets reads · git force push
