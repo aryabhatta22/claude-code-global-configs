@@ -9,13 +9,20 @@ const projectDir = require('./_override')('run-related-tests.js');
 // Opt-in: running a repo's test tools runs that repo's code. Only projects listed (one
 // absolute path per line) in ~/.claude/trusted-test-repos.txt — outside any repo, so a
 // cloned repo cannot trust itself. Once trusted, its own python/uv/conftest are trusted too.
-const norm = (p) => { try { return fs.realpathSync(p).replace(/\\/g, '/').toLowerCase(); } catch { return null; } };
+// Case-fold only on Windows, where paths are case-insensitive.
+const norm = (p) => {
+  try {
+    const r = fs.realpathSync(p).replace(/\\/g, '/');
+    return process.platform === 'win32' ? r.toLowerCase() : r;
+  } catch { return null; }
+};
 let trusted = [];
 try {
   trusted = fs.readFileSync(path.join(require('os').homedir(), '.claude', 'trusted-test-repos.txt'), 'utf8')
     .split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map(norm);
 } catch { process.exit(0); }
-if (!trusted.includes(norm(projectDir))) process.exit(0);
+const here = norm(projectDir);
+if (!here || !trusted.includes(here)) process.exit(0); // a missing path never matches
 
 let input = '';
 process.stdin.setEncoding('utf8');
