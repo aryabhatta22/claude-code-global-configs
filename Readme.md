@@ -12,6 +12,7 @@ This README only says how to restore the setup.
 - `CLAUDE.md` — toolbox list, how to write to me, how I work, project CLAUDE.md rules.
 - `settings.json` — model, output style, permissions, hooks, enabled plugins.
 - `skills/` — my own skills (table below).
+- `hooks/`, `agents/` — global hooks and agents (below).
 - `output-styles/` — the Plain language style.
 - `personal-style/` — older convention notes (tracker, docs, testing).
 
@@ -73,10 +74,20 @@ with `/model` for a session when the work needs it.
 | update-tracker | `/update-tracker` (manual) | Update an in-repo TRACKER/PLAN file. Not for Linear/Jira repos. |
 | create-mental-map | automatic | Structure a topic or system into the right shape. |
 
-## Hooks (in `settings.json`)
+## Hooks (`hooks/`, switched on in `settings.json`)
 
 - **PreCompact** — reminds to save progress (tracker or ticket) before the chat is compacted.
-- **PostToolUse** (`Edit`/`Write`) — runs `ruff format` on edited `.py` files.
+- **PostToolUse** (`Edit`/`Write`) — `ruff format` on edited `.py` files, and
+  `run-related-tests.js`: runs only the edited file's tests (Jest, Vitest or pytest).
+- **SessionStart** — `wip-reminder.js`: warns about a leftover `docs/wip/<TICKET>.md`.
+- **UserPromptSubmit** — `brief-reply-reminder.js`: keep replies short; says when the last one ran long.
+
+A project with its own `.claude/hooks/<same file name>` wins; the global copy then does nothing.
+
+## Agents (`agents/`)
+
+- **money-reviewer** — read-only review of money code (currency precision, float math,
+  mixed currencies, rounding, silent zeros) against the ticket's spec.
 
 ## Permissions baseline
 

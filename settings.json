@@ -43,6 +43,34 @@
             "type": "command",
             "command": "bash -c 'f=\"$CLAUDE_FILE_PATH\"; case \"$f\" in *.py) command -v ruff >/dev/null && ruff format \"$f\" --quiet ;; esac; exit 0'",
             "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "node \"$HOME/.claude/hooks/run-related-tests.js\"",
+            "timeout": 60,
+            "statusMessage": "Running related tests..."
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$HOME/.claude/hooks/wip-reminder.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$HOME/.claude/hooks/brief-reply-reminder.js\"",
+            "timeout": 10
           }
         ]
       }

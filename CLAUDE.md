@@ -9,6 +9,11 @@ When I seem unsure what tooling I have, or a task matches one of these, remind m
   Linear or Jira — those use their own repo ticket skill.
 - create-mental-map — structure a topic into the right shape (see "Explaining and mapping").
 
+## My agents (global)
+- money-reviewer — read-only money-logic review (multi-currency precision, float math,
+  mixed currencies, rounding, silent zeros) against the ticket's spec. Use before
+  marking any money-risk ticket done. A repo's own stricter reviewer wins.
+
 ## Repo-only skills (live in that repo, not here)
 - NorthStar: /linear-ticket, /emulator-test-batched, /uat-review,
   /close-cycle-release, /north-design-check, agents emulator-pass and
@@ -81,7 +86,10 @@ planning-with-files (update-tracker covers it) · claude-mem (using native memor
 · caveman, grill-me (removed 2026-12-12 — not used)
 
 ## Enforcement (not invoked — always on)
-- Hooks: PreCompact (save-progress reminder) · PostToolUse (ruff format on .py edits)
+- Hooks (`hooks/`): PreCompact (save-progress reminder) · PostToolUse (ruff format on .py
+  edits; run-related-tests — Jest/Vitest/pytest for the edited file) · SessionStart
+  (wip-reminder — leftover docs/wip/<TICKET>.md) · UserPromptSubmit (brief-reply-reminder).
+  A project's own `.claude/hooks/<same name>` overrides the global one.
 - Deny rules: .env and secrets reads · git force push
 - Per-project deny rules may add more — check .claude/settings.json in-repo
 - Output style: "Plain language" (always on). Plain English in chat and
